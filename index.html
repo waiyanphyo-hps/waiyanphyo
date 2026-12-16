@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ဝေယံဖြိုး — Human Performance | မြန်မာလို Portfolio &amp; ဆောင်းပါးများ</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #facc15;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Noto Sans Myanmar", "Pyidaungsu", Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(250, 204, 21, 0.08), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* Top Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 16px;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.25s, color 0.25s;
+    }
+    .nav-links a:hover {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 18px 70px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(17, 24, 39, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      animation: heroEnter 0.8s ease both;
+    }
+    @keyframes heroEnter {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .avatar {
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12.5px;
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.3;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 15.5px;
+      margin-bottom: 18px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #06131f;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.35);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Sections */
+    section {
+      margin-top: 48px;
+    }
+    .sec-head {
+      margin-bottom: 20px;
+    }
+    .sec-head h2 {
+      font-size: 24px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .sec-head p {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+    }
+    .card h3 {
+      color: var(--accent);
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .card p {
+      color: #e2e8f0;
+      font-size: 15px;
+    }
+
+    .list {
+      list-style: none;
+      margin-top: 8px;
+    }
+    .list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+      color: #e2e8f0;
+      font-size: 15px;
+    }
+    .list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    /* Articles */
+    .article-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 0;
+    }
+    .article-img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      background: var(--surface-2);
+      display: block;
+    }
+    .article-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tag {
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .article-title {
+      font-size: 18px;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+    .article-excerpt {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+
+    /* Modal Reader */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 26px 22px;
+      position: relative;
+      animation: heroEnter 0.3s ease;
+    }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--surface-2);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .modal h3 { color: var(--gold); font-size: 21px; margin-bottom: 12px; padding-right: 60px; }
+    .modal-text p { margin-bottom: 14px; color: #e2e8f0; font-size: 15.5px; }
+
+    /* Subscribe */
+    .sub-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(30, 41, 59, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 22px;
+      padding: 28px 22px;
+    }
+    .form-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    input {
+      flex: 1 1 210px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #fff;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    .status-msg {
+      margin-top: 12px;
+      font-size: 14.5px;
+      color: #4ade80;
+      min-height: 22px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-top: 52px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .avatar { margin: 0 auto; }
+      .btn-row { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="#top">HUMAN PERFORMANCE</a>
+      <div class="nav-links">
+        <a href="#bio">Biography</a>
+        <a href="#philosophy">ခံယူချက်</a>
+        <a href="#creations">ဖန်တီးမှုများ</a>
+        <a href="#articles">ဆောင်းပါး ၃ ပုဒ်</a>
+        <a href="#subscribe">Subscribe</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap" id="top">
+    <!-- Hero / Bio -->
+    <header class="hero">
+      <img src="profile.jpg.png" alt="ဝေယံဖြိုး" class="avatar" />
+      <div>
+        <span class="badge">Founder Of Human Performance Specialization • 9+ Years Experience</span>
+        <h1>ဝေယံဖြိုး (Wai Yan Phyo)</h1>
+        <p class="hero-sub">
+          Movement Specialist, Fitness Coach &amp; Trainer Educator — အဆစ်အမြစ် ရေရှည်ကောင်းမွန်မှု၊
+          အာရုံကြောစနစ် ဟန်ချက်ညီမှုနဲ့ လက်တွေ့ကျတဲ့ Strength &amp; Conditioning ကို အခြေခံပြီး
+          Client တွေ၊ Athlete တွေနဲ့ Trainer တွေကို ပံ့ပိုးပေးနေသူပါ။
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#articles">အပေါက်ဆုံး ဆောင်းပါးများ ဖတ်ရန်</a>
+          <a class="btn btn-ghost" href="#subscribe">Subscribe လုပ်ရန်</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Biography & Credentials -->
+    <section id="bio" class="reveal">
+      <div class="sec-head">
+        <h2>ကိုယ်ရေးအကျဉ်း (Biography)</h2>
+        <p>ဆေးပညာနောက်ခံ၊ သင်တန်းပို့ချမှုအတွေ့အကြုံနဲ့ လက်တွေ့ကွင်းဆင်း ကျွမ်းကျင်မှု</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>ပညာရေးနှင့် နောက်ခံ</h3>
+          <ul class="list">
+            <li>မကွေးဆေးတက္ကသိုလ် (University of Medicine, Magwe) တွင် ကြိုတင်ဆေးပညာ (Pre-clinical) နှစ်ဝက်ကျော်/နှစ်နှစ်နီးပါး လေ့လာခဲ့မှု။</li>
+            <li>Pain-Free Performance Specialist (PPSC) အသိအမှတ်ပြု လက်မှတ်။</li>
+            <li>Certified Personal Trainer (MFTA CPT)၊ Sports Science &amp; Sports Medicine Conference နှင့် FTI / CIFA Functional သင်တန်းများ။</li>
+            <li>ကာယဗလနှင့် ကာယကြံ့ခိုင်မှု အားကစားနယ်ပယ်တွင် ရန်ကုန်တိုင်းကိုယ်စားပြု Fitness Physique ယှဉ်ပြိုင်ခဲ့မှု။</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>သင်ကြားရေးနှင့် Coaching ခရီး</h3>
+          <ul class="list">
+            <li>Coaching သက်တမ်း ၉ နှစ်ကျော် — 1-on-1 Coaching၊ Calisthenics၊ Natural Movement၊ Futsal အသင်း GPP နှင့် Athlete များအား လေ့ကျင့်ပေးခဲ့မှု။</li>
+            <li>Myanmar Fitness Trainer Academy တွင် Trainer Educator အဖြစ် သင်တန်းသား ၁၅၀ ကျော်ကို သင်ကြားပို့ချပေးခဲ့မှု။</li>
+            <li><strong>Human Performance</strong> အမှတ်တံဆိပ်အောက်တွင် Coaching၊ သင်ရိုးများ၊ စာအုပ်နှင့် ပညာပေးအစီအစဉ်များကို စုစည်းတည်ဆောက်နေမှု။</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy & Concepts -->
+    <section id="philosophy" class="reveal">
+      <div class="sec-head">
+        <h2>ကျွန်တော့် ခံယူချက်နှင့် Fitness Concept များ</h2>
+        <p>ရေတိုကြွက်သားဖောင်းကားမှုထက် ရေရှည်အသုံးဝင်ပြီး နာကျင်မှုကင်းတဲ့ ခန္ဓာကိုယ်တည်ဆောက်ခြင်း</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Joint Longevity &amp; Nervous System</h3>
+          <p>
+            လေ့ကျင့်ခန်းတိုင်းဟာ အဆစ်အမြစ်တွေကို ဝန်ပိစေတာထက် ထိန်းချုပ်နိုင်စွမ်းနဲ့ ရွေ့လျားနိုင်စွမ်းကို
+            တိုးတက်စေရပါမယ်။ Handstand၊ Muscle-up၊ Pistol Squat၊ Animal Flow နဲ့ Landmine work တွေကို
+            Nervous System ဟန်ချက်ညီမှုနဲ့ ပေါင်းစပ်ပြီး ရေရှည်သုံးနိုင်အောင် တည်ဆောက်ပါတယ်။
+          </p>
+        </div>
+        <div class="card">
+          <h3>Cardio As A Parameter</h3>
+          <p>
+            Cardio ကို Resistance Training နဲ့ သီးခြားစီ ခွဲထားတဲ့ Discipline တစ်ခုအဖြစ် မမြင်ဘဲ
+            <strong>Intensity</strong> နဲ့ <strong>Recovery</strong> ကို ညှိပေးနိုင်တဲ့ Programmable Parameter
+            တစ်ခုအဖြစ် အသုံးပြုပါတယ်။ <strong>Everyday Athletes</strong> နဲ့ <strong>3 Keys of Life</strong>
+            မူဘောင်တွေနဲ့ လက်တွေ့ချိတ်ဆက်ထားပါတယ်။
+          </p>
+        </div>
+        <div class="card">
+          <h3>Realistic &amp; Honest Approach</h3>
+          <p>
+            အလွန်အကျွံ ဖောင်းကားပြထားတဲ့ ပုံရိပ်ယောင်တွေ၊ ဖြတ်လမ်းနည်း အယူအဆတွေထက် သဘာဝကျတဲ့
+            ခန္ဓာကိုယ်အချိုးအစား၊ စိတ်တည်ငြိမ်မှုနဲ့ Sports Science အခြေခံ ရှင်းလင်းတဲ့ အသိပညာကို
+            ဦးစားပေးပါတယ်။
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creations -->
+    <section id="creations" class="reveal">
+      <div class="sec-head">
+        <h2>ဖန်တီးခဲ့သမျှ စာအုပ်၊ သင်ရိုးနှင့် ပရောဂျက်များ</h2>
+        <p>တပည့်များနှင့် လေ့လာသူများအတွက် စနစ်တကျ တည်ဆောက်ထားသော အရင်းအမြစ်များ</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>စာအုပ်နှင့် သင်တန်း Curriculum များ</h3>
+          <ul class="list">
+            <li><strong>Never Fat Again:</strong> ကိုယ်အလေးချိန်နဲ့ ခန္ဓာကိုယ်စီမံခန့်ခွဲမှုဆိုင်ရာ ကျွန်တော့်ရဲ့ အတွေးအခေါ်စာအုပ်။</li>
+            <li><strong>MRT — Master of Resistance Training:</strong> ခုခံအားလေ့ကျင့်မှုကို နက်နက်နဲနဲ နားလည်စေမယ့် ဗီဒီယိုသင်ရိုး။</li>
+            <li><strong>Perform Max Training System:</strong> စွမ်းဆောင်ရည်မြှင့်တင်ရေး စနစ်တကျ လေ့ကျင့်မှုမူဘောင်။</li>
+            <li><strong>Lead With Calisthenics &amp; Pain Free Bodyweight Specialist Course:</strong> ကိုယ်ပိုင်ကိုယ်အလေးချိန်နဲ့ နာကျင်မှုကင်းစွာ လေ့ကျင့်ခြင်း။</li>
+            <li><strong>Forge A Long Lasting Muscle:</strong> ရေရှည်တည်တံ့တဲ့ ကြွက်သားတည်ဆောက်မှု အစီအစဉ်။</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Workshop များနှင့် အခြား ဖန်တီးမှုများ</h3>
+          <ul class="list">
+            <li><strong>Bodyweight Movement Skill Workshops:</strong> လက်တွေ့ရွေ့လျားမှု ကျွမ်းကျင်မှု အလုပ်ရုံဆွေးနွေးပွဲများ။</li>
+            <li><strong>Biomechanics &amp; Sports Science Illustrations:</strong> လေ့ကျင့်ခန်းပုံစံများကို အလွယ်တကူ နားလည်နိုင်အောင် ရေးဆွဲထားသော ပုံကြမ်းများ။</li>
+            <li><strong>Social Reflections (ဝိစာရအဓိပတိ):</strong> လူမှုရေး၊ အတွေးအခေါ်နဲ့ Reverse Thinking ဆိုင်ရာ ဆောင်းပါးတိုများ။</li>
+            <li><strong>နှံစားပြောင်းအဖြူ (White Sorghum) Healthy Food Concept:</strong> ကျန်းမာရေးနဲ့ညီညွတ်တဲ့ အစားအသောက် ကုန်ပစ္စည်းအသစ် တည်ဆောက်မှု။</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top 3 Articles -->
+    <section id="articles" class="reveal">
+      <div class="sec-head">
+        <h2>အပေါက်ဆုံး ဆောင်းပါး (၃) ပုဒ်</h2>
+        <p>နှိပ်ပြီး အပြည့်အစုံ ဖတ်ရှုနိုင်ပါတယ် (ပုံဖိုင် <code>article1.jpg</code>၊ <code>article2.jpg</code>၊ <code>article3.jpg</code> များကို Repo ထဲ တင်ထားနိုင်ပါတယ်)</p>
+      </div>
+      <div class="grid-3">
+        <article class="card article-card">
+          <img src="article1.jpg" alt="ဆောင်းပါး ၁ ပုံ" class="article-img" onerror="this.style.display='none'" />
+          <div class="article-body">
+            <div>
+              <span class="tag">ဆောင်းပါး #၀၁ • Training Philosophy</span>
+              <h3 class="article-title">Cardio ကို သီးခြားအလုပ်တစ်ခုလို မမြင်ဘဲ Parameter တစ်ခုလို သုံးကြည့်ပါ</h3>
+              <p class="article-excerpt">
+                ပြေးစက်ပေါ် တက်ပြေးတာချည်းပဲ Cardio မဟုတ်ပါဘူး။ Intensity နဲ့ Recovery ကို ဘယ်လို ချိန်ညှိမလဲဆိုတာ ရှင်းပြထားပါတယ်။
+              </p>
+            </div>
+            <button class="btn btn-primary" onclick="openArticle(0)">အပြည့်အစုံ ဖတ်ရန်</button>
+          </div>
+        </article>
+
+        <article class="card article-card">
+          <img src="article2.jpg" alt="ဆောင်းပါး ၂ ပုံ" class="article-img" onerror="this.style.display='none'" />
+          <div class="article-body">
+            <div>
+              <span class="tag">ဆောင်းပါး #၀၂ • Joint &amp; Movement</span>
+              <h3 class="article-title">အဆစ်မနာဘဲ ရေရှည်ကစားနိုင်ဖို့ Movement Quality ကို ဘာကြောင့် ဦးစားပေးရသလဲ</h3>
+              <p class="article-excerpt">
+                ဝန်လေးလေးတင်နိုင်ရုံနဲ့ မပြီးဘဲ အဆစ်အမြစ်တွေနဲ့ Nervous System က ရေရှည်မှာ ဘယ်လို တုံ့ပြန်သလဲဆိုတာ ဆွေးနွေးထားပါတယ်။
+              </p>
+            </div>
+            <button class="btn btn-primary" onclick="openArticle(1)">အပြည့်အစုံ ဖတ်ရန်</button>
+          </div>
+        </article>
+
+        <article class="card article-card">
+          <img src="article3.jpg" alt="ဆောင်းပါး ၃ ပုံ" class="article-img" onerror="this.style.display='none'" />
+          <div class="article-body">
+            <div>
+              <span class="tag">ဆောင်းပါး #၀၃ • Mindset &amp; Habits</span>
+              <h3 class="article-title">စိတ်အားထက်သန်မှု (Motivation) ထက် ပြန်ထနိုင်စွမ်း (Consistency) က ဘာကြောင့် ပိုအရေးကြီးလဲ</h3>
+              <p class="article-excerpt">
+                နေ့တိုင်း ၁၀၀% မပြည့်နိုင်တဲ့ နေ့တွေမှာတောင် လမ်းကြောင်းမလွဲသွားအောင် ဘယ်လို တည်ဆောက်မလဲဆိုတဲ့ လက်တွေ့အတွေးအခေါ်ပါ။
+              </p>
+            </div>
+            <button class="btn btn-primary" onclick="openArticle(2)">အပြည့်အစုံ ဖတ်ရန်</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Subscribe -->
+    <section id="subscribe" class="reveal">
+      <div class="sub-box">
+        <div class="sec-head" style="margin-bottom: 6px;">
+          <h2>ဆောင်းပါးသစ်များနှင့် အစီအစဉ်များအတွက် Subscribe လုပ်ရန်</h2>
+          <p>နောက်ထပ် တင်မယ့် ဆောင်းပါးသစ်တွေ၊ Workshop တွေနဲ့ သင်တန်းအချက်အလက်တွေကို အမြဲမပြတ် သိရှိနိုင်ဖို့ မှတ်ပုံတင်ထားနိုင်ပါတယ်။</p>
+        </div>
+        <form id="subForm" class="form-row">
+          <input type="text" id="subName" placeholder="သင့်အမည် (ဥပမာ - ကိုမင်း)" required />
+          <input type="email" id="subEmail" placeholder="သင့် Email လိပ်စာ" required />
+          <button type="submit" class="btn btn-primary">Subscribe လုပ်မည်</button>
+        </form>
+        <div id="subStatus" class="status-msg"></div>
+        <p style="margin-top: 14px; font-size: 14px; color: var(--muted);">
+          တိုက်ရိုက် ဆက်သွယ်ရန် — ဖုန်း / WhatsApp / Viber:
+          <a href="tel:+959795545005" style="color: var(--accent);">+95 979 554 5005</a> •
+          Email: <a href="mailto:waiyanphyo.shn23@gmail.com" style="color: var(--accent);">waiyanphyo.shn23@gmail.com</a>
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 Wai Yan Phyo — Human Performance. All rights reserved.
+    </footer>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="articleModal" onclick="closeOnBackdrop(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeArticle()">ပိတ်ရန် ✕</button>
+      <h3 id="modalTitle"></h3>
+      <div class="modal-text" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const articles = [
+      {
+        title: "Cardio ကို သီးခြားအလုပ်တစ်ခုလို မမြင်ဘဲ Parameter တစ်ခုလို သုံးကြည့်ပါ",
+        paragraphs: [
+          "လူအများစုက Resistance Training နဲ့ Cardio ကို လုံးဝ သီးခြားစီ ခွဲထားတတ်ကြပါတယ်။ တကယ်တော့ ခန္ဓာကိုယ်ရဲ့ စွမ်းအင်စနစ်နဲ့ ပြန်လည်နာလန်ထူနိုင်စွမ်းကို ကြည့်ရင် နှစ်ခုလုံးဟာ အတူတူ ချိတ်ဆက်နေပါတယ်။",
+          "ကျွန်တော့်ရဲ့ Coaching မူဘောင်မှာ Cardio ကို အချိန်ကုန်ခံပြီး ချွေးထွက်များရုံ သက်သက် မသုံးဘဲ Intensity နဲ့ Recovery ကို ထိန်းညှိပေးတဲ့ Parameter တစ်ခုအဖြစ် ထည့်သွင်းတည်ဆောက်ပါတယ်။",
+          "ကိုယ့်ရဲ့ ရည်မှန်းချက်၊ လက်ရှိ ခံနိုင်ရည်နဲ့ အနားယူချိန်ပေါ် မူတည်ပြီး မှန်ကန်တဲ့ ပမာဏနဲ့ ထည့်သွင်းနိုင်ရင် ပိုပြီး ထိရောက်ပြီး ရေရှည်လည်း မပင်ပန်းတော့ပါဘူး။"
+        ]
+      },
+      {
+        title: "အဆစ်မနာဘဲ ရေရှည်ကစားနိုင်ဖို့ Movement Quality ကို ဘာကြောင့် ဦးစားပေးရသလဲ",
+        paragraphs: [
+          "လေ့ကျင့်ခန်းလုပ်တဲ့အခါ အလေးချိန်တိုးတာ၊ ခက်ခဲတဲ့ Skill တစ်ခု ရတာကို လူတိုင်း နှစ်သက်ကြပါတယ်။ ဒါပေမဲ့ အခြေခံ Joint Control နဲ့ Alignment မခိုင်မာဘဲ ရှေ့တိုးလွန်းရင် နောက်ပိုင်းမှာ ဝန်ထုပ်ဝန်ပိုး ဖြစ်လာတတ်ပါတယ်။",
+          "Movement Quality ကို ဦးစားပေးတယ်ဆိုတာ လေ့ကျင့်ခန်းကို နှေးကွေးပြီး ခက်ခဲအောင် လုပ်တာ မဟုတ်ဘဲ ကိုယ့်ခန္ဓာကိုယ်ကို ကိုယ်တိုင် သေချာ ထိန်းချုပ်နိုင်စွမ်း တည်ဆောက်တာပါ။",
+          "အဆစ်တွေ ကျန်းမာနေမှ၊ Nervous System က ဟန်ချက်ညီနေမှ အသက်အရွယ် ရလာတဲ့အထိ လွတ်လွတ်လပ်လပ် လှုပ်ရှားသွားလာနိုင်မှာ ဖြစ်ပါတယ်။"
+        ]
+      },
+      {
+        title: "စိတ်အားထက်သန်မှု (Motivation) ထက် ပြန်ထနိုင်စွမ်း (Consistency) က ဘာကြောင့် ပိုအရေးကြီးလဲ",
+        paragraphs: [
+          "Motivation ဆိုတာ ရာသီဥတုလိုပဲ တစ်ရက်တက်လိုက် တစ်ရက်ကျလိုက် ဖြစ်တတ်ပါတယ်။ အလုပ်များတဲ့နေ့၊ စိတ်ညစ်တဲ့နေ့၊ အိပ်ရေးပျက်တဲ့နေ့တွေမှာ Motivation ကိုချည်း ထိုင်စောင့်နေရင် ဘယ်အရာမှ ပြီးမြောက်မှာ မဟုတ်ပါဘူး။",
+          "တကယ်အရေးကြီးတာက ခြေချော်တဲ့နေ့တွေမှာ ကိုယ့်ကိုယ်ကိုယ် အပြစ်တင်ပြီး ရပ်ပစ်လိုက်တာမျိုး မဟုတ်ဘဲ သေးငယ်တဲ့ ခြေလှမ်းတစ်ခုနဲ့ ပြန်စနိုင်တဲ့ Consistency ပါပဲ။",
+          "ရိုးရှင်းပြီး လက်တွေ့ကျတဲ့ စနစ်တစ်ခု ရှိထားရင် နေ့စဉ်ဘဝထဲမှာ ဖိအားနည်းနည်းနဲ့ ရေရှည် ဆက်သွားနိုင်ပါလိမ့်မယ်။"
+        ]
+      }
+    ];
+
+    function openArticle(idx) {
+      const art = articles[idx];
+      document.getElementById("modalTitle").textContent = art.title;
+      document.getElementById("modalContent").innerHTML = art.paragraphs.map(p => `<p>${p}</p>`).join("");
+      document.getElementById("articleModal").classList.add("open");
+    }
+    function closeArticle() {
+      document.getElementById("articleModal").classList.remove("open");
+    }
+    function closeOnBackdrop(e) {
+      if (e.target.id === "articleModal") closeArticle();
+    }
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Subscribe Form
+    document.getElementById("subForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("subName").value.trim();
+      const email = document.getElementById("subEmail").value.trim();
+      const saved = JSON.parse(localStorage.getItem("hp_subscribers") || "[]");
+      saved.push({ name, email, date: new Date().toISOString() });
+      localStorage.setItem("hp_subscribers", JSON.stringify(saved));
+      document.getElementById("subStatus").textContent =
+        `ကျေးဇူးတင်ပါတယ် ${name} — ${email} ကို မှတ်သားထားပါပြီ။ ဆောင်းပါးသစ်များနှင့် အစီအစဉ်များကို ဆက်လက် မျှဝေပေးသွားပါမယ်။`;
+      this.reset();
+    });
+  </script>
+</body>
+</html>
