@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -154,19 +153,18 @@
 
     <!-- 1. STICKY NAVIGATION BAR -->
     <header class="glass-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Brand Identity -->
-                <a href="#home" class="flex items-center gap-3 group">
-                    <!-- Mini Circular Tactical Emblem -->
-                    <div class="w-11 h-11 rounded-full border-2 border-tactical-khaki/80 bg-tactical-dark flex items-center justify-center shadow-lg group-hover:border-tactical-gold transition-colors">
-                        <span class="font-display font-bold text-tactical-khaki text-lg tracking-wider">HPS</span>
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-2">
+                <!-- Brand Identity + Top-Left Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group min-w-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full border-2 border-tactical-khaki/80 bg-tactical-dark flex items-center justify-center shadow-lg group-hover:border-tactical-gold transition-colors overflow-hidden p-0.5">
+                        <img src="IMG_Logo.png" alt="HPS Logo" class="w-full h-full object-contain rounded-full">
                     </div>
-                    <div class="leading-tight">
-                        <div class="font-display font-bold text-sm sm:text-base tracking-widest text-tactical-light uppercase">
+                    <div class="leading-tight truncate">
+                        <div class="font-display font-bold text-xs sm:text-base tracking-wider sm:tracking-widest text-tactical-light uppercase truncate">
                             Human Performance
                         </div>
-                        <div class="font-display text-[11px] sm:text-xs tracking-[0.22em] text-tactical-khaki uppercase">
+                        <div class="font-display text-[10px] sm:text-xs tracking-[0.16em] sm:tracking-[0.22em] text-tactical-khaki uppercase truncate">
                             Specialization
                         </div>
                     </div>
@@ -197,17 +195,17 @@
                 </nav>
 
                 <!-- Language Toggle & Mobile Menu Button -->
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
                     <!-- Bilingual / Language Switcher -->
-                    <div class="flex items-center bg-tactical-dark/90 border border-tactical-khaki/30 rounded-full p-1 text-xs font-semibold">
-                        <button onclick="setLanguage('both')" id="btn-both" class="px-2.5 py-1 rounded-full bg-tactical-khaki text-tactical-dark transition-all">MM+EN</button>
-                        <button onclick="setLanguage('mm')" id="btn-mm" class="px-2.5 py-1 rounded-full text-tactical-light/80 hover:text-white transition-all">မြန်မာ</button>
-                        <button onclick="setLanguage('en')" id="btn-en" class="px-2.5 py-1 rounded-full text-tactical-light/80 hover:text-white transition-all">EN</button>
+                    <div class="flex items-center bg-tactical-dark/90 border border-tactical-khaki/30 rounded-full p-0.5 sm:p-1 text-[10px] sm:text-xs font-semibold">
+                        <button onclick="setLanguage('both')" id="btn-both" class="px-2 sm:px-2.5 py-1 rounded-full bg-tactical-khaki text-tactical-dark transition-all">MM+EN</button>
+                        <button onclick="setLanguage('mm')" id="btn-mm" class="px-2 sm:px-2.5 py-1 rounded-full text-tactical-light/80 hover:text-white transition-all">မြန်မာ</button>
+                        <button onclick="setLanguage('en')" id="btn-en" class="px-2 sm:px-2.5 py-1 rounded-full text-tactical-light/80 hover:text-white transition-all">EN</button>
                     </div>
 
                     <!-- Mobile Hamburger -->
                     <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg border border-tactical-khaki/30 text-tactical-khaki hover:bg-tactical-olive/50 transition-colors" aria-label="Toggle Menu">
-                        <i data-lucide="menu" class="w-5 h-5"></i>
+                        <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                     </button>
                 </div>
             </div>
@@ -280,37 +278,21 @@
                             
                             <!-- Floating Circular HPS Emblem Badge (Layer 1 - slower parallax) -->
                             <div data-depth="0.06" class="parallax-layer absolute -top-2 -left-2 sm:-left-6 z-20 floating-badge">
-                                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-2 border-tactical-khaki/90 bg-tactical-dark/90 shadow-2xl flex flex-col items-center justify-center p-2 text-center backdrop-blur-md">
-                                    <!-- Replace the SVG/text below with your real PNG Logo: <img src="hps-logo.png" class="w-full h-full object-contain rounded-full" alt="HPS Logo"> -->
-                                    <svg viewBox="0 0 100 100" class="w-12 h-12 text-tactical-khaki mb-0.5" fill="none" stroke="currentColor" stroke-width="2.5">
-                                        <circle cx="50" cy="50" r="44" stroke-dasharray="6 4"/>
-                                        <circle cx="50" cy="24" r="7"/>
-                                        <path d="M22 42 L50 38 L78 42 M50 38 L50 64 M50 64 L32 86 M50 64 L68 86" stroke-linecap="round"/>
-                                    </svg>
-                                    <span class="font-display text-[9px] tracking-[0.18em] text-tactical-light uppercase">HPS Emblem</span>
+                                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-2 border-tactical-khaki/90 bg-tactical-dark/90 shadow-2xl flex flex-col items-center justify-center p-2 text-center backdrop-blur-md overflow-hidden">
+                                    <img src="IMG_Logo.png" alt="HPS Emblem" class="w-20 h-20 sm:w-24 sm:h-24 object-contain rounded-full">
+                                    <span class="font-display text-[9px] tracking-[0.18em] text-tactical-khaki uppercase mt-0.5">HPS Emblem</span>
                                 </div>
                             </div>
 
                             <!-- Floating Main PNG Character Frame (Layer 2 - deeper parallax) -->
                             <div data-depth="0.14" class="parallax-layer relative z-10 w-full h-full flex items-end justify-center">
-                                <div class="floating-character relative w-[290px] sm:w-[320px] h-[390px] sm:h-[430px] rounded-3xl border border-dashed border-tactical-khaki/40 bg-gradient-to-b from-tactical-olive/25 to-tactical-dark/40 backdrop-blur-[2px] flex flex-col items-center justify-end overflow-hidden p-4 group">
-                                    
-                                    <!-- Tactical Silhouette Placeholder representing transparent PNG character -->
-                                    <svg viewBox="0 0 240 340" class="w-full h-[85%] text-tactical-khaki/85 transition-transform duration-500 group-hover:scale-105" fill="currentColor">
-                                        <path d="M120 26c16 0 28 13 28 29s-12 29-28 29-28-13-28-29 12-29 28-29zm0 68c28 0 56 16 68 42l22 50c4 9 0 20-9 24-9 4-20 0-24-9l-18-38-6 66 26 88c3 11-3 22-14 25-11 3-22-3-25-14l-20-68-20 68c-3 11-14 17-25 14-11-3-17-14-14-25l26-88-6-66-18 38c-4 9-15 13-24 9-9-4-13-15-9-24l22-50c12-26 40-42 68-42z" opacity="0.28"/>
-                                        <path d="M120 34c11 0 20 9 20 21s-9 21-20 21-20-9-20-21 9-21 20-21z" opacity="0.8"/>
-                                    </svg>
-
-                                    <!-- Helpful instruction tag for replacing PNG -->
-                                    <div class="absolute bottom-3 left-3 right-3 bg-tactical-dark/85 border border-tactical-khaki/30 rounded-xl px-3 py-2 text-center backdrop-blur-md">
-                                        <p class="text-[11px] text-tactical-khaki font-display tracking-wider uppercase">Floating PNG Character Layer</p>
-                                        <p class="text-[10px] text-gray-300 mt-0.5">Replace with your transparent <code class="text-white">.png</code> image</p>
-                                    </div>
+                                <div class="floating-character relative w-[300px] sm:w-[340px] h-[400px] sm:h-[440px] flex items-center justify-center overflow-visible p-2">
+                                    <img src="Character.png" alt="Coach Wai Yan Phyo Character" class="w-full h-full object-contain select-none pointer-events-none">
                                 </div>
                             </div>
 
                             <!-- Tactical Coordinate Accent Tag (Layer 3 - subtle shift) -->
-                            <div data-depth="0.09" class="parallax-layer absolute bottom-8 -right-2 sm:-right-4 z-20 bg-tactical-dark/90 border border-tactical-khaki/40 rounded-lg px-3 py-1.5 shadow-xl backdrop-blur-md">
+                            <div data-depth="0.09" class="parallax-layer absolute bottom-6 -right-1 sm:-right-4 z-20 bg-tactical-dark/90 border border-tactical-khaki/40 rounded-lg px-3 py-1.5 shadow-xl backdrop-blur-md">
                                 <div class="text-[10px] font-display tracking-[0.2em] text-tactical-khaki uppercase">Depth Layer • Active</div>
                                 <div class="text-[11px] text-white/90 font-medium">Readiness Over Aesthetics</div>
                             </div>
@@ -323,7 +305,8 @@
         <!-- 3. CORE PHILOSOPHY: FAT LOSS VS. REAL FITNESS -->
         <section id="philosophy" class="py-20 sm:py-28 relative">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <!-- Section Header -->                <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
                     <div class="text-xs font-display tracking-[0.25em] text-tactical-khaki uppercase">Core Philosophy</div>
                     <h2 class="font-display text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide">
                         <span class="lang-en-inline">Fat Loss vs. Real Fitness</span>
@@ -357,7 +340,6 @@
                             </li>
                             <li class="flex items-start gap-3">
                                 <span class="text-red-400 mt-1">•</span>
-                                <div><span class="text-red-400 mt-1">•</span>
                                 <div>
                                     <span class="lang-en-inline font-medium text-white">Chasing temporary abs & mirror aesthetics.</span>
                                     <span class="lang-mm-block text-xs sm:text-sm text-gray-400 mt-0.5">ခဏတာ လှပမှုနဲ့ ဗိုက်ကြွက်သား (Abs) ကိုသာ အာရုံစိုက်ခြင်း။</span>
@@ -481,6 +463,7 @@
                 </div>
             </div>
         </section>
+
         <!-- 5. FOUNDER & ACADEMY JOURNEY -->
         <section id="journey" class="py-20 sm:py-28">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -663,7 +646,7 @@
             });
         });
 
-              window.addEventListener('scroll', () => {
+        window.addEventListener('scroll', () => {
             const scrollY = window.scrollY;
             // Subtle camo background depth shift
             camoBg.style.transform = `translate3d(0, ${scrollY * -0.06}px, 0)`;
@@ -691,4 +674,3 @@
     </script>
 </body>
 </html>
-```
